@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="color-scheme" content="dark" />
+  <title>Poker Hand Log</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <svg viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="rgba(255,255,255,0.05)"/>
+      <polygon points="60,10 103,34 103,86 60,110 17,86 17,34"
+        stroke="white" stroke-width="3" fill="none"/>
+      <polygon points="60,26 89,42 89,78 60,94 31,78 31,42"
+        stroke="white" stroke-width="2.5" fill="none"/>
+    </svg>
+  </div>
+  <h1>Poker Hand Log</h1>
+  <button id="installBtn" hidden>Install</button>
+</header>
+
+<main>
+  <section class="controls">
+    <input id="heroHand" placeholder="Hero hand (Ah Ks)" />
+    <input id="board" placeholder="Board (Kc 7d 2d)" />
+    <input id="pot" type="number" placeholder="Pot (chips)" />
+    <input id="bb" type="number" placeholder="Big Blind" value="400" />
+    <textarea id="notes" placeholder="Notes"></textarea>
+    <button id="saveBtn">Save Hand</button>
+  </section>
+
+  <section>
+    <h2>Hands</h2>
+    <div id="handList"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

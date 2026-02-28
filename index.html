@@ -1,0 +1,45 @@
+
+const LS_KEY = "pokerlog_v1";
+const list = document.getElementById("handList");
+
+function load() {
+  return JSON.parse(localStorage.getItem(LS_KEY) || "[]");
+}
+function save(data) {
+  localStorage.setItem(LS_KEY, JSON.stringify(data));
+}
+
+function render() {
+  const data = load();
+  list.innerHTML = "";
+  data.forEach(h => {
+    const div = document.createElement("div");
+    div.className = "hand";
+    const bb = h.bb || 1;
+    div.innerHTML = `
+      <strong>${h.heroHand}</strong> | Board: ${h.board}<br>
+      Pot: ${h.pot} chips (${(h.pot / bb).toFixed(1)} BB)<br>
+      ${h.notes}
+    `;
+    list.appendChild(div);
+  });
+}
+
+document.getElementById("saveBtn").onclick = () => {
+  const data = load();
+  data.unshift({
+    heroHand: heroHand.value,
+    board: board.value,
+    pot: Number(pot.value),
+    bb: Number(bb.value),
+    notes: notes.value
+  });
+  save(data);
+  render();
+};
+
+render();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
